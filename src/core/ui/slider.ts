@@ -1068,6 +1068,7 @@ export const Slider = ($component: HTMLElement, $slider: HTMLElement, pointersLi
     setMinMax($component.getAttribute(AttributesEnum.Min), $component.getAttribute(AttributesEnum.Max));
     setStep($component.getAttribute(AttributesEnum.Step));
     setData($component.getAttribute(AttributesEnum.Data));
+    setRound(getNumber($component.getAttribute(AttributesEnum.Round), ROUND_DEFAULT));
 
     // set value and render the pointers ----------------------
     setValues(pointersList.map(item => item[1]));
@@ -1079,7 +1080,6 @@ export const Slider = ($component: HTMLElement, $slider: HTMLElement, pointersLi
     setRangeDragging(getBoolean($component.getAttribute(AttributesEnum.RangeDragging)));
 
     // additional properties -----------------------------
-    setRound(getNumber($component.getAttribute(AttributesEnum.Round), ROUND_DEFAULT));
     initDisabled();
     initAriaLabels();
 
