@@ -6,6 +6,8 @@ QUnit.module('Round', (hooks) => {
       <toolcool-range-slider id="slider-83" round="0"></toolcool-range-slider>
       <toolcool-range-slider id="slider-84" round="test"></toolcool-range-slider>
       <toolcool-range-slider id="slider-85" round="-1"></toolcool-range-slider>
+      <toolcool-range-slider id="slider-86" round="4" value="0.0005" min="0" max="1"></toolcool-range-slider>
+      <toolcool-range-slider id="slider-87" round="4" value1="0.0002" value2="0.0055" min="0" max="1"></toolcool-range-slider>
   `);
 
   QUnit.test('default round should be 2', (assert) => {
@@ -67,6 +69,17 @@ QUnit.module('Round', (hooks) => {
     const $slider = document.querySelector('#slider-2');
     $slider.round = 'test';
     assert.strictEqual($slider.round, 2);
+  });
+
+  QUnit.test('initial value with custom round attribute preserves precision', (assert) => {
+    const $slider = document.querySelector('#slider-86');
+    assert.equal($slider.value, 0.0005);
+  });
+
+  QUnit.test('initial value1 and value2 with custom round attribute preserves precision', (assert) => {
+    const $slider = document.querySelector('#slider-87');
+    assert.equal($slider.value1, 0.0002);
+    assert.equal($slider.value2, 0.0055);
   });
 
 });
